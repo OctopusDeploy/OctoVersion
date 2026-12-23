@@ -17,7 +17,7 @@ workflows:
     '.github/workflows/renovate-approve-pr.yaml': []
     '.github/workflows/renovate.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'renovatebot/github-action@v48.0.2'
+        - 'renovatebot/github-action@v48.0.3'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -59,8 +59,8 @@ dependencies:
         commit: 'sha1-c68caa8563baf27d05381de9c5cc5950e30e52ae'
         owner_id: 1287123
         repo_id: 352837931
-    'renovatebot/github-action@v48.0.2':
-        ref: 'v48.0.2'
-        commit: 'sha1-0f8f1d776438c9c3eac685549bef128e74fc332d'
+    'renovatebot/github-action@v48.0.3':
+        ref: 'v48.0.3'
+        commit: 'sha1-cd01a7e29b5091242878d716318b19d554f7ee30'
         owner_id: 38656520
         repo_id: 252754603
