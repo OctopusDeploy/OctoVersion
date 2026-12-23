@@ -10,6 +10,18 @@
   "assigneesFromCodeOwners": true,
   "prConcurrentLimit": 1,
   "minimumReleaseAge": "3 days",
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Renovate Dependency Dashboard"
+  },
+  "packageRules": [
+    {
+      "description": "Octopus Deploy publishes the Octopus.* NuGet packages: NuGet.Config maps the prefix to the Octopus Deploy feed, and nuget.org reserves the 'Octopus.' prefix to the OctopusDeploy account. The release-age wait guards against compromised third-party releases and doesn't apply to these packages.",
+      "matchDatasources": ["nuget"],
+      "matchPackageNames": ["Octopus.*"],
+      "minimumReleaseAge": null
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
