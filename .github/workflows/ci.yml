@@ -28,7 +28,7 @@ jobs:
       statuses: write # Required to send commit status checks
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -38,7 +38,7 @@ jobs:
           echo "OCTOVERSION_CurrentBranch=${{ env.OCTOVERSION_CurrentBranch }}-nightly-$(date +'%Y%m%d%H%M%S')" >> $GITHUB_ENV
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
           
@@ -48,7 +48,7 @@ jobs:
       - name: Git Tag (when not pre-release)
         id: github-tag
         if: ${{ !contains( env.OCTOVERSION_FullSemVer, '-' ) }}
-        uses: actions/github-script@v9
+        uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -61,14 +61,14 @@ jobs:
 
       - name: Login to Octopus
         if: github.actor != 'dependabot[bot]'
-        uses: OctopusDeploy/login@v2
+        uses: OctopusDeploy/login@v2.0.3
         with:
           server: ${{ secrets.OCTOPUS_URL }}
           service_account_id: e53e33e5-5352-40c2-a4cd-8d5c43987129
 
       - name: Push build information to Octopus Deploy
         if: github.actor != 'dependabot[bot]'
-        uses: OctopusDeploy/push-build-information-action@v4
+        uses: OctopusDeploy/push-build-information-action@v4.1.11
         with:
           packages: |
             ${{ env.PACKAGE_NAME }}
@@ -76,7 +76,7 @@ jobs:
 
       - name: Push a package to Octopus Deploy
         if: github.actor != 'dependabot[bot]'
-        uses: OctopusDeploy/push-package-action@v4
+        uses: OctopusDeploy/push-package-action@v4.0.9
         with:
           overwrite_mode: IgnoreIfExists
           packages: |
@@ -84,7 +84,7 @@ jobs:
 
       - name: Create a release in Octopus
         if: github.actor != 'dependabot[bot]'
-        uses: OctopusDeploy/create-release-action@v4
+        uses: OctopusDeploy/create-release-action@v4.2.8
         with:
           space: ${{ env.OCTOPUS_SPACE }}
           project: ${{ env.OCTOPUS_PROJECT }}
